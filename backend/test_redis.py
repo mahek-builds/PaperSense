@@ -1,7 +1,17 @@
 
 import os
+from importlib import import_module
 from dotenv import load_dotenv
-from upstash_redis import Redis
+
+try:
+    Redis = import_module("upstash_redis").Redis
+except ModuleNotFoundError as e:
+    if e.name != "upstash_redis":
+        raise
+    raise ModuleNotFoundError(
+        "The Upstash Redis package is missing. Install it with: "
+        "python -m pip install upstash-redis"
+    ) from e
 
 load_dotenv()
 

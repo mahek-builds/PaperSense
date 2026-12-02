@@ -6,7 +6,7 @@ from pathlib import Path
 import requests
 from dotenv import load_dotenv
 
-from langchain_community.document_loaders import PyPDFLoader
+from langchain.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
@@ -155,7 +155,8 @@ def query(data: QueryRequest):
         return {"error": f"HTTP error: {e}, Response: {response.text}"}
     except Exception as e:
         return {"error": str(e)}
-from upstash_redis import Redis
+from importlib import import_module
+Redis = import_module("upstash_redis").Redis
 redis_url = os.getenv("UPSTASH_REDIS_REST_URL")
 redis_token = os.getenv("UPSTASH_REDIS_REST_TOKEN")
 if not redis_url or not redis_token:
