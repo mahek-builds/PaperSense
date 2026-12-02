@@ -12,3 +12,4 @@ faiss-cpu
 langchain-qdrant
 qdrant-client
 groq
+upstash-redis
